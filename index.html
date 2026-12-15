@@ -9,11 +9,11 @@
 <meta property="og:title" content="Al Minuto">
 <meta property="og:description" content="Lo importante de cada deporte, contado claro: noticias, opinión y partidos en hora de España.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f2e24">
+<meta name="theme-color" content="#0f4d2f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Al Minuto">
-<link rel="icon" href="icon-192.png?v=3" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=3">
+<link rel="icon" href="icon-192.png?v=4" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=4">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="am-shim.js"></script>
 <!-- /WEB -->
@@ -24,17 +24,17 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{background:#0f2e24;color:#fff;padding:18px 16px 0;position:sticky;top:0;z-index:5;transition:transform .25s ease;box-shadow:0 2px 10px rgba(0,0,0,.2)}header.hide{transform:translateY(-100%)}
+header{background:var(--pitch);color:#fff;padding:18px 16px 0;position:sticky;top:0;z-index:5;transition:transform .25s ease;box-shadow:0 2px 10px rgba(0,0,0,.2)}header.hide{transform:translateY(-100%)}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 .wrap{max-width:900px;margin:0 auto}
-h1{font:800 34px/1.1 "JetBrains Mono",monospace;margin:0;letter-spacing:-.04em;color:#c8f031;text-shadow:0 0 10px #c8f03166}
+h1{font:800 32px/1 "JetBrains Mono",monospace;margin:0;letter-spacing:-.04em;color:#fff;text-shadow:0 0 10px #ffffff55;display:flex;align-items:center;gap:12px}h1 .two{display:grid;line-height:.95}h1 small{font-size:14px;letter-spacing:.3em;opacity:.75}h1 .rec{flex:none;width:12px;height:12px;border-radius:50%;background:#ff3b30;box-shadow:0 0 8px #ff3b30}@media(prefers-reduced-motion:no-preference){h1 .rec{animation:rec 1.6s ease-in-out infinite}}@keyframes rec{50%{opacity:.35}}
 h1 b{color:inherit;font-weight:inherit}
 .sub{opacity:.85;font-size:14px;margin:4px 0 14px}
 .tabs{display:flex;gap:4px}
 .tabs button{flex:1;background:transparent;border:0;color:#fff;font:600 17px "Barlow Condensed",sans-serif;padding:12px;min-height:44px;opacity:.7;border-bottom:4px solid transparent;cursor:pointer}
-.tabs button[aria-selected=true]{opacity:1;border-color:#c8f031}
+.tabs button[aria-selected=true]{opacity:1;border-color:#fff}
 .top{display:flex;align-items:center;gap:12px}
-.burger{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#c8f031;font-size:24px;line-height:1;cursor:pointer}
+.burger{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 #drawer{position:fixed;inset:0;z-index:10;display:none}#drawer.open{display:block}
 #drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.45);border:0;width:100%;cursor:pointer}
 #drawer nav{position:absolute;top:0;left:0;bottom:0;width:min(80vw,300px);background:var(--card);color:var(--ink);padding:16px 12px;overflow-y:auto;box-shadow:4px 0 24px rgba(0,0,0,.3)}
@@ -92,7 +92,7 @@ img.cr{border:0;border-radius:0;object-fit:contain;background:transparent}
 .ath{width:72px;height:72px;border-radius:50%;object-fit:cover;float:right;margin:0 0 8px 8px}
 .days{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
 .days button{flex:none;border:0;border-radius:999px;padding:7px 14px;min-height:38px;background:rgba(255,255,255,.14);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;text-transform:capitalize}
-.days button[aria-pressed=true]{background:#c8f031;color:#0f2e24}
+.days button[aria-pressed=true]{background:#fff;color:var(--pitch)}
 h3.lg{font:600 13px Inter,sans-serif;color:var(--mute);margin:18px 0 0;padding-bottom:6px;border-bottom:2px solid var(--acc)}
 .ln .sc{margin-left:auto;padding-left:10px;font:800 22px/1 "Barlow Condensed",sans-serif}.ln.win{font-weight:800}
 .fm{font:800 20px "Barlow Condensed",sans-serif;margin-top:4px}
@@ -128,7 +128,7 @@ footer{font-size:13px;color:var(--mute);padding:0 16px 30px}
 </head>
 <body>
 <header><div class="wrap">
-<div class="top"><button class="burger" id="burger" aria-label="Deportes" aria-expanded="false" aria-controls="drawer">☰</button><h1>AL MINUTO</h1></div>
+<div class="top"><button class="burger" id="burger" aria-label="Deportes" aria-expanded="false" aria-controls="drawer">☰</button><h1><i class="rec" aria-hidden="true"></i><span class="two"><small>AL</small>MINUTO</span></h1></div>
 <div class="sub" id="sub">Lo importante de cada deporte, contado claro</div>
 <div class="tabs" role="tablist">
 <button role="tab" id="tab-news" aria-selected="true">Noticias</button>
