@@ -40,7 +40,32 @@ h1 b{color:var(--acc)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{padding:8px 16px 40px}
 h2{font:800 24px/1.1 "Barlow Condensed",sans-serif;margin:22px 0 8px;text-transform:capitalize}
-.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;align-items:center}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:12px 16px;margin:0 -16px;align-items:center}
+.feed{margin:0 -16px}
+.hero{position:relative;color:#fff;background:var(--pitch);cursor:pointer;margin-bottom:6px}
+.hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:56px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.hero.noimg .cap{position:static;background:none;padding:28px 16px 22px}
+.hero h3{font:800 34px/1.03 "Barlow Condensed",sans-serif;margin:6px 0 0}
+.hero .kick{color:#ffc2b8}.hero p{margin:8px 0 0;font-size:15px;opacity:.9}
+.kick{font:600 12px Inter,sans-serif;color:var(--acc)}.kick time{color:var(--mute);font-weight:400}.hero .kick time{color:#ddd}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.row.ni{grid-template-columns:minmax(0,1fr)}
+.row h3{font:800 21px/1.1 "Barlow Condensed",sans-serif;margin:3px 0 4px}
+.row p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row img{width:108px;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:var(--chip)}
+.row:hover h3,.hero:hover h3{text-decoration:underline}.row:focus-visible,.hero:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.story{margin:0 -16px;padding:0 16px;background:transparent;border:0}.story figure{margin:0 -16px}.story figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.story .credit{font-size:12px;color:var(--mute);margin:4px 0 10px}
+.story h2{font:800 36px/1.03 "Barlow Condensed",sans-serif;text-transform:none;margin:8px 0 10px}
+.story p{font-size:17px;line-height:1.6}.story .src a{color:var(--acc);font-weight:600}
+.op{font-style:italic}
+.bd{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:800 10px/1 Inter,sans-serif;flex:none;margin-right:8px;vertical-align:-7px;border:2px solid rgba(0,0,0,.15)}
+img.cr{border:0;border-radius:0;object-fit:contain;background:transparent}
+.fl{font-size:20px;margin-right:8px;vertical-align:-3px}
+.m .ln{display:flex;align-items:center;margin:3px 0}
+.team h3 .bd{width:34px;height:34px;font-size:12px;vertical-align:-8px}
+.ath{width:72px;height:72px;border-radius:50%;object-fit:cover;float:right;margin:0 0 8px 8px}
 .t{font:800 24px/1 "Barlow Condensed",sans-serif;text-align:center}
 .t span{display:block;font:600 11px Inter,sans-serif;color:var(--mute);margin-top:4px}
 .live .t{color:var(--acc)}
@@ -118,7 +143,7 @@ function openMenu(o){drawer.classList.toggle("open",o);burger.setAttribute("aria
 burger.onclick=()=>openMenu(true);document.getElementById("shade").onclick=()=>openMenu(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))openMenu(false)});
 function drawNav(){nav.innerHTML=`<h2>Deportes</h2>`+SPORTS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sport}">${l}</button>`).join("")}
-function pickSport(s){sport=s;drawNav();if(location.hash.startsWith("#p-"))location.hash=HASH[view];render()}
+function pickSport(s){sport=s;drawNav();if(/^#[pn]-/.test(location.hash))location.hash=HASH[view];render();scrollTo(0,0)}
 nav.addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;pickSport(b.dataset.s);openMenu(false)});
 const HASH={news:"noticias",opinion:"opinion",agenda:"partidos"};
 function setView(v){view=v;for(const k in HASH)document.getElementById("tab-"+k).setAttribute("aria-selected",v===k);try{history.replaceState(null,"","#"+HASH[v])}catch(e){}render()}
@@ -126,6 +151,11 @@ document.getElementById("tab-opinion").onclick=()=>setView("opinion");
 document.getElementById("tab-agenda").onclick=()=>setView("agenda");
 document.getElementById("tab-news").onclick=()=>setView("news");
 const ok=x=>sport==="all"||x.sport===sport;
+const COL={"real madrid":["#ffffff","#3d195b"],"fc barcelona":["#a50044","#fcd116"],"barcelona":["#a50044","#fcd116"],"atlético de madrid":["#cb3524","#ffffff"],"athletic club":["#ee2523","#ffffff"],"real sociedad":["#0067b1","#ffffff"],"real betis":["#00954c","#ffffff"],"sevilla":["#ffffff","#d4021d"],"villarreal":["#ffe667","#005187"],"valencia":["#ffffff","#ee3524"],"celta":["#8ac3ee","#ffffff"],"espanyol":["#007fc8","#ffffff"],"osasuna":["#d91a21","#0a346f"],"getafe":["#005999","#ffffff"],"rayo vallecano":["#ffffff","#e53027"],"girona":["#cd2534","#ffffff"],"alavés":["#0761af","#ffffff"],"levante":["#004d98","#b4053f"],"elche":["#ffffff","#05642c"],"málaga":["#00a9e0","#ffffff"],"deportivo":["#1b4c9b","#ffffff"],"racing de santander":["#ffffff","#006a3a"],"mallorca":["#e20613","#000000"],"liverpool":["#c8102e","#ffffff"],"arsenal":["#ef0107","#ffffff"],"manchester city":["#6cabdd","#1c2c5b"],"chelsea":["#034694","#ffffff"],"manchester united":["#da291c","#fbe122"],"tottenham":["#ffffff","#132257"],"newcastle":["#241f20","#ffffff"],"aston villa":["#670e36","#95bfe5"],"inter":["#010e80","#000000"],"milan":["#fb090b","#000000"],"juventus":["#000000","#ffffff"],"napoli":["#12a0d7","#ffffff"],"como":["#1b3b6f","#ffffff"],"roma":["#8e1f2f","#f0bc42"],"lazio":["#87d8f7","#ffffff"],"atalanta":["#1e71b8","#000000"],"bayern múnich":["#dc052d","#ffffff"],"borussia dortmund":["#fde100","#000000"],"bayer leverkusen":["#e32221","#000000"],"rb leipzig":["#ffffff","#dd0741"],"psg":["#004170","#da291c"],"marsella":["#ffffff","#2faee0"],"boston celtics":["#007a33","#ffffff"],"san antonio spurs":["#000000","#c4ced4"],"los angeles lakers":["#552583","#fdb927"],"golden state warriors":["#1d428a","#ffc72c"],"new york knicks":["#006bb6","#f58426"],"kansas city chiefs":["#e31837","#ffb81c"],"buffalo bills":["#00338d","#c60c30"],"dallas cowboys":["#041e42","#ffffff"],"san francisco 49ers":["#aa0000","#b3995d"],"philadelphia eagles":["#004c54","#ffffff"]};
+const flagOf=c=>/^[A-Za-z]{2}$/.test(c||"")?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):"";
+const okSrc=s=>/^img\/[\w.-]+$/.test(s||"")?s:"";
+let crests={};
+function badge(n,fl){if(!n)return"";const f=flagOf(fl);if(f)return `<span class="fl" aria-hidden="true">${f}</span>`;const k=String(n).toLowerCase();const cr=okSrc(crests[k]);if(cr)return `<img class="bd cr" src="${cr}" alt="">`;let c=COL[k];if(!c){let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))%360;c=[`hsl(${h} 55% 38%)`,"#fff"]}const w=String(n).replace(/^(FC|CF|CD|RC|UD|SD|RCD|AC|SS|SSC|US|AS|1\. ?FC) /i,"").split(/[\s-]+/).filter(Boolean);const ini=(w.length>1?w.slice(0,3).map(x=>x[0]).join(""):w[0].slice(0,3)).toUpperCase();return `<span class="bd" style="background:${c[0]};color:${c[1]}" aria-hidden="true">${esc(ini)}</span>`}
 const filt=()=>sport==="all"?"":`<div class="filt">${esc(NAME[sport])}<button data-clear>✕ Ver todo</button></div>`;
 function relDay(k){const now=new Date();const t=dayKey(now);const m=dayKey(new Date(now.getTime()+864e5));const y=dayKey(new Date(now.getTime()-864e5));return k===t?"Hoy":k===m?"Mañana":k===y?"Ayer":""}
 function renderAgenda(){
@@ -137,7 +167,7 @@ function renderAgenda(){
   const d=new Date(e.ko),k=dayKey(d);
   if(k!==last){last=k;const r=relDay(k);out+=`<h2>${r?r+" · ":""}${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))}</h2>`}
   const started=now>=d.getTime(),live=started&&now<d.getTime()+3*3600e3&&!e.res;
-  const vs=e.away?`${esc(e.home)} <i>vs</i> ${esc(e.away)}`:esc(e.home);
+  const vs=`<div class="ln">${badge(e.home,e.hflag)}${esc(e.home)}</div>${e.away?`<div class="ln">${badge(e.away,e.aflag)}${esc(e.away)}</div>`:""}`;
   out+=`<div class="ev${live?" live":""}" data-id="${esc(e._id)}" tabindex="0" role="button"><div class="t">${e.tbc?"Por<br>confirmar":esc(fmt(d,{hour:"2-digit",minute:"2-digit"}))}<span>${esc(NAME[e.sport]||"")}</span></div><div><div class="comp">${favRank(e)?'<span class="fs">★</span> ':""}${esc(e.comp)}${e.tv?" · "+esc(e.tv):""}</div><div class="m">${vs}</div>${e.res?`<div class="res">${esc(e.res)}</div>`:live?`<div class="note">En juego o a punto</div>`:""}${e.note?`<div class="note">${esc(e.note)}</div>`:""}${e.preview||e.lineup?`<div class="more">${e.lineup?"Alineaciones y previa":"Previa del partido"} →</div>`:""}</div></div>`;
  }
  main.innerHTML=out;
@@ -145,7 +175,13 @@ function renderAgenda(){
 function renderNews(){
  const list=news.filter(x=>view==="opinion"?x.kind==="opinion":x.kind!=="opinion").filter(ok).sort((a,b)=>(b.top?1:0)-(a.top?1:0)||new Date(b.date)-new Date(a.date));
  if(!list.length){main.innerHTML=filt()+`<p class="empty">Todavía no hay ${view==="opinion"?"columnas de opinión":"noticias"}${sport==="all"?"":" de "+esc(NAME[sport])}.</p>`;return}
- main.innerHTML=filt()+list.map(n=>{const u=/^https:\/\//.test(n.url||"")?n.url:"";const im=/^img\/[\w.-]+$/.test(n.imgSrc||"")?`<figure><img src="${esc(n.imgSrc)}" alt="${esc(n.imgAlt||"")}" loading="lazy">${n.imgCredit?`<figcaption>${esc(n.imgCredit)}</figcaption>`:""}</figure>`:"";return `<article${n===list[0]?' class="lead"':""}>${im}<span class="tag">${n.kind==="opinion"?"Opinión · ":""}${esc(NAME[n.sport]||n.sport)}${n.comp?" · "+esc(n.comp):""}</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${Array.isArray(n.points)&&n.points.length?`<ul class="pts">${n.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}<div class="meta">${esc(fmt(new Date(n.date),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${n.kind==="opinion"?"Fuentes":"Fuente"}: ${esc(n.source||"enlace")}</a>`:""}</div>${n.kind==="opinion"?'<div class="meta">Columna de opinión de Al Minuto, a partir de lo que publican varios medios.</div>':""}</article>`}).join("");
+ main.innerHTML=filt()+`<div class="feed">${list.map((n,i)=>{const im=imgOf(n);const kick=`<div class="kick">${n.kind==="opinion"?"Opinión · ":""}${esc(NAME[n.sport]||n.sport)}${n.comp?" · "+esc(n.comp):""} <time>· ${esc(ago(n.date))}</time></div>`;const at=`data-n="${esc(n._id)}" tabindex="0" role="link"`;if(i===0)return `<div class="hero${im?"":" noimg"}" ${at}>${im?`<img src="${im}" alt="${esc(n.imgAlt||"")}">`:""}<div class="cap">${kick}<h3>${esc(n.title)}</h3>${im?"":`<p>${esc(n.body)}</p>`}</div></div>`;return `<div class="row${im?"":" ni"}" ${at}><div>${kick}<h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></div>${im?`<img src="${im}" alt="" loading="lazy">`:""}</div>`}).join("")}</div>`;
+}
+const imgOf=n=>okSrc(n.imgSrc);
+function ago(d){const m=(Date.now()-new Date(d))/6e4;if(!(m>=0))return "";if(m<60)return `hace ${Math.max(1,Math.round(m))} min`;if(m<24*60)return `hace ${Math.round(m/60)} h`;return fmt(new Date(d),{day:"numeric",month:"short"})}
+function renderStory(id){const n=news.find(x=>x._id===id);if(!n){main.innerHTML='<button class="back" id="back">← Volver</button><p class="empty">'+(loaded?"Esta noticia ya no está disponible.":"Cargando noticia…")+'</p>';document.getElementById("back").onclick=()=>{location.hash=HASH[view]};return}const u=/^https:\/\//.test(n.url||"")?n.url:"",im=imgOf(n);
+ main.innerHTML=`<button class="back" id="back">← Volver</button><article class="story">${im?`<figure><img src="${im}" alt="${esc(n.imgAlt||"")}"></figure>${n.imgCredit?`<div class="credit">${esc(n.imgCredit)}</div>`:""}`:""}<div class="kick">${n.kind==="opinion"?"Opinión · ":""}${esc(NAME[n.sport]||n.sport)}${n.comp?" · "+esc(n.comp):""} <time>· ${esc(fmt(new Date(n.date),{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}))}</time></div><h2>${esc(n.title)}</h2><p>${esc(n.body)}</p>${Array.isArray(n.points)&&n.points.length?`<ul class="pts">${n.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${u?`<p class="src"><a href="${esc(u)}" target="_blank" rel="noopener">${n.kind==="opinion"?"Fuentes":"Fuente"}: ${esc(n.source||"enlace")}</a></p>`:""}${n.kind==="opinion"?'<p class="note op">Columna de opinión de Al Minuto, a partir de lo que publican varios medios.</p>':""}</article>`;
+ document.getElementById("back").onclick=()=>{location.hash=HASH[view]}
 }
 function teamNews(a){if(!Array.isArray(a)||!a.length)return '<p class="note">Aún no hay noticias de este equipo para este partido.</p>';return '<ul>'+a.map(n=>{const u=/^https:\/\//.test(n.url||"")?n.url:"";return `<li>${esc(n.t)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(n.src||"fuente")}</a>`:""}</li>`}).join("")+'</ul>'}
 function formDots(s){return String(s).toUpperCase().replace(/[^VED]/g,"").slice(-5).split("").map(c=>`<b class="f${c}" title="${c==="V"?"Victoria":c==="E"?"Empate":"Derrota"}">${c}</b>`).join("")}
@@ -153,26 +189,27 @@ function renderMatch(id){
  const e=events.find(x=>x._id===id);
  if(!e){main.innerHTML='<button class="back" id="back">← Volver</button><p class="empty">'+(loaded?"Este partido ya no está en la agenda.":"Cargando partido…")+'</p>'}
  else{const d=new Date(e.ko),p=e.preview||{},l=e.lineup||{};
- main.innerHTML=`<button class="back" id="back">← Volver</button><section class="match"><div class="comp">${esc(e.comp)} <button class="star" data-l="${esc(leagueOf(e))}">${favs.leagues.includes(leagueOf(e))?"★ Siguiendo":"☆ Seguir"} ${esc(leagueOf(e))}</button></div><div class="vs">${esc(e.home)}${e.away?` <i>vs</i> ${esc(e.away)}`:""}</div><div class="when">${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))} · ${e.tbc?"hora por confirmar":esc(fmt(d,{hour:"2-digit",minute:"2-digit"}))}</div>${e.tv?`<div class="tv">Dónde verlo: ${esc(e.tv)}</div>`:""}${e.res?`<div class="res">${esc(e.res)}</div>`:""}${e.note?`<p class="note">${esc(e.note)}</p>`:""}</section><div class="cols">${[["home",e.home],["away",e.away]].filter(x=>x[1]).map(([k,n])=>`<section class="team"><h3>${esc(n)}</h3><button class="star" data-t="${esc(n)}">${favs.teams.includes(n)?"★ Siguiendo":"☆ Seguir"}</button>${p.pos&&p.pos[k]?`<div class="note">${esc(p.pos[k])}</div>`:""}${p.form&&p.form[k]?`<div class="form" aria-label="Últimos 5">${formDots(p.form[k])}</div>`:""}${l[k]?`<h4>Alineación oficial</h4><p>${esc(l[k])}</p>`:p.probable&&p.probable[k]?`<h4>${e.sport==="nba"?"Quinteto probable":e.sport==="futbol"?"Alineación probable":"Probable"}</h4><p>${esc(p.probable[k])}</p>`:""}${e.sport==="futbol"||p[k]?`<h4>Última hora</h4>${teamNews(p[k])}`:""}</section>`).join("")}</div>${p.h2h?`<section class="team h2h"><h4>Cara a cara</h4><p>${esc(p.h2h)}</p></section>`:""}${Array.isArray(p.info)&&p.info.length?`<section class="team h2h"><h4>Datos clave</h4><dl class="info">${p.info.map(x=>`<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join("")}</dl></section>`:""}${Array.isArray(p.notes)&&p.notes.length?`<section class="team h2h"><h4>Última hora</h4>${teamNews(p.notes)}</section>`:""}${p.updated?`<p class="note">Previa actualizada ${esc(fmt(new Date(p.updated),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</p>`:""}`}
+ main.innerHTML=`<button class="back" id="back">← Volver</button><section class="match"><div class="comp">${esc(e.comp)} <button class="star" data-l="${esc(leagueOf(e))}">${favs.leagues.includes(leagueOf(e))?"★ Siguiendo":"☆ Seguir"} ${esc(leagueOf(e))}</button></div><div class="vs">${esc(e.home)}${e.away?` <i>vs</i> ${esc(e.away)}`:""}</div><div class="when">${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))} · ${e.tbc?"hora por confirmar":esc(fmt(d,{hour:"2-digit",minute:"2-digit"}))}</div>${e.tv?`<div class="tv">Dónde verlo: ${esc(e.tv)}</div>`:""}${e.res?`<div class="res">${esc(e.res)}</div>`:""}${e.note?`<p class="note">${esc(e.note)}</p>`:""}</section><div class="cols">${[["home",e.home],["away",e.away]].filter(x=>x[1]).map(([k,n])=>`<section class="team">${okSrc(e[k[0]+"imgSrc"])?`<img class="ath" src="${e[k[0]+"imgSrc"]}" alt="">`:""}<h3>${badge(n,e[k[0]+"flag"])}${esc(n)}</h3><button class="star" data-t="${esc(n)}">${favs.teams.includes(n)?"★ Siguiendo":"☆ Seguir"}</button>${p.pos&&p.pos[k]?`<div class="note">${esc(p.pos[k])}</div>`:""}${p.form&&p.form[k]?`<div class="form" aria-label="Últimos 5">${formDots(p.form[k])}</div>`:""}${l[k]?`<h4>Alineación oficial</h4><p>${esc(l[k])}</p>`:p.probable&&p.probable[k]?`<h4>${e.sport==="nba"?"Quinteto probable":e.sport==="futbol"?"Alineación probable":"Probable"}</h4><p>${esc(p.probable[k])}</p>`:""}${e.sport==="futbol"||p[k]?`<h4>Última hora</h4>${teamNews(p[k])}`:""}</section>`).join("")}</div>${p.h2h?`<section class="team h2h"><h4>Cara a cara</h4><p>${esc(p.h2h)}</p></section>`:""}${Array.isArray(p.info)&&p.info.length?`<section class="team h2h"><h4>Datos clave</h4><dl class="info">${p.info.map(x=>`<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join("")}</dl></section>`:""}${Array.isArray(p.notes)&&p.notes.length?`<section class="team h2h"><h4>Última hora</h4>${teamNews(p.notes)}</section>`:""}${p.updated?`<p class="note">Previa actualizada ${esc(fmt(new Date(p.updated),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</p>`:""}`}
  document.getElementById("back").onclick=()=>{location.hash=HASH[view]};
 }
-main.addEventListener("click",ev=>{if(ev.target.closest("[data-clear]")){pickSport("all");return}const s=ev.target.closest(".star");if(s){if(s.dataset.t!=null)toggle("teams",s.dataset.t);else toggle("leagues",s.dataset.l);return}const c=ev.target.closest(".ev[data-id]");if(c)location.hash="p-"+c.dataset.id});
-main.addEventListener("keydown",ev=>{const c=ev.target.closest(".ev[data-id]");if(c&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();location.hash="p-"+c.dataset.id}});
+main.addEventListener("click",ev=>{if(ev.target.closest("[data-clear]")){pickSport("all");return}const s=ev.target.closest(".star");if(s){if(s.dataset.t!=null)toggle("teams",s.dataset.t);else toggle("leagues",s.dataset.l);return}const c=ev.target.closest(".ev[data-id]");if(c){location.hash="p-"+c.dataset.id;return}const a=ev.target.closest("[data-n]");if(a)location.hash="n-"+a.dataset.n});
+main.addEventListener("keydown",ev=>{if(ev.key!=="Enter"&&ev.key!==" ")return;const c=ev.target.closest(".ev[data-id]"),a=ev.target.closest("[data-n]");if(c||a){ev.preventDefault();location.hash=c?"p-"+c.dataset.id:"n-"+a.dataset.n}});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
-function render(){const h=location.hash.slice(1);if(h.startsWith("p-"))renderMatch(h.slice(2));else view==="agenda"?renderAgenda():renderNews();
+function render(){const h=location.hash.slice(1);if(h.startsWith("p-"))renderMatch(h.slice(2));else if(h.startsWith("n-"))renderStory(h.slice(2));else view==="agenda"?renderAgenda():renderNews();
  if(meta&&meta.updated)document.getElementById("sub").textContent="Lo importante de cada deporte · actualizado "+fmt(new Date(meta.updated),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
 let loaded=false,stamp="";
 async function load(){
  try{
   const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
-  const d=await r.json();const s=JSON.stringify((d.meta||{}).status||{})+Object.keys(d.news||{}).length+Object.keys(d.events||{}).length;
+  const d=await r.json();const s=JSON.stringify((d.meta||{}).status||{})+Object.keys(d.news||{}).length+Object.keys(d.events||{}).length+Object.keys(d.crests||{}).length;
   if(loaded&&s===stamp)return;stamp=s;loaded=true;
   events=Object.entries(d.events||{}).map(([id,x])=>({...x,_id:id}));
   news=Object.entries(d.news||{}).map(([id,x])=>({...x,_id:id}));
+  crests={};for(const x of Object.values(d.crests||{}))if(x&&x.name&&x.imgSrc)crests[String(x.name).toLowerCase()]=x.imgSrc;
   meta=(d.meta||{}).status||null;render();
  }catch(e){if(!loaded)main.innerHTML='<p class="empty">No se han podido cargar los datos. Prueba a recargar en un rato.</p>'}
 }
-drawNav();if(location.hash.startsWith("#p-"))render();else setView(view);
+drawNav();if(/^#[pn]-/.test(location.hash))render();else setView(view);
 load();setInterval(load,5*60e3);
 addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 const hdr=document.querySelector("header");let lastY=scrollY;
