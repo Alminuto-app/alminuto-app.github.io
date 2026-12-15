@@ -102,6 +102,7 @@ h3.lg{font:600 13px Inter,sans-serif;color:var(--mute);margin:18px 0 0;padding-b
 .pitch .pl::before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#fff;margin:0 auto 3px;box-shadow:0 1px 3px #0006}
 .tname{all:unset;cursor:pointer;display:block}.tname .go{display:block;font:600 13px Inter,sans-serif;color:var(--acc);margin-top:2px}.tname:focus-visible{outline:3px solid var(--acc)}
 .scroll{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}.tbl th{color:var(--mute);font-weight:600}.tbl tr.me td{background:var(--chip);font-weight:800}
+#drawer nav .car{float:right;opacity:.7}
 #drawer nav button.sub{padding-left:34px;font-size:15px;min-height:42px;font-weight:400}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.share .wa,.share .cp{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}.share .wa{background:#25d366;color:#fff}.share .cp{background:var(--chip);color:var(--ink)}
 .pts{margin:0 0 8px;padding-left:18px}.pts li{margin-bottom:4px}
@@ -171,9 +172,10 @@ const drawer=document.getElementById("drawer"),burger=document.getElementById("b
 function openMenu(o){drawer.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);if(o){const b=nav.querySelector("[aria-pressed=true]");b&&b.focus()}else burger.focus()}
 burger.onclick=()=>openMenu(true);document.getElementById("shade").onclick=()=>openMenu(false);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))openMenu(false)});
-function drawNav(){nav.innerHTML=`<h2>Deportes</h2>`+MENU.map(([k,l,s])=>`<button data-s="${k}" aria-pressed="${k===sport}"${s?' class="sub"':""}>${l}</button>`).join("")}
+let fOpen=false;
+function drawNav(){const fsel=sport==="futbol"||sport.startsWith("c:");nav.innerHTML=`<h2>Deportes</h2>`+MENU.map(([k,l,s])=>{if(s)return fOpen?`<button data-s="${k}" aria-pressed="${k===sport}" class="sub">${l}</button>`:"";if(k==="futbol")return `<button data-fx aria-expanded="${fOpen}" aria-pressed="${fsel&&!fOpen}">${l} <span class="car">${fOpen?"▴":"▾"}</span></button>`+(fOpen?`<button data-s="futbol" aria-pressed="${sport==="futbol"}" class="sub">Todo el fútbol</button>`:"");return `<button data-s="${k}" aria-pressed="${k===sport}">${l}</button>`}).join("")}
 function pickSport(s){sport=s;drawNav();if(/^#[pnc]-/.test(location.hash))location.hash=HASH[view];render();scrollTo(0,0)}
-nav.addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;pickSport(b.dataset.s);openMenu(false)});
+nav.addEventListener("click",e=>{if(e.target.closest("[data-fx]")){fOpen=!fOpen;drawNav();const f=nav.querySelector("[data-fx]");f&&f.focus();return}const b=e.target.closest("button[data-s]");if(!b)return;pickSport(b.dataset.s);openMenu(false)});
 const HASH={news:"noticias",opinion:"opinion",agenda:"partidos"};
 function setView(v){view=v;for(const k in HASH)document.getElementById("tab-"+k).setAttribute("aria-selected",v===k);try{history.replaceState(null,"","#"+HASH[v])}catch(e){}render()}
 document.getElementById("tab-opinion").onclick=()=>setView("opinion");
